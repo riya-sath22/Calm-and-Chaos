@@ -76,19 +76,26 @@
       100% { transform: translateY(-110dvh) rotate(360deg) scale(1.2); opacity: 0; }
     }
 
-    /* Cute Little Corner Cat Stickers (Visible on Every Page) */
+    /* Cute Little Cat Stickers on Every Page */
     .cat-corner-left, .cat-corner-right {
       position: fixed;
-      bottom: 8px;
-      z-index: 50;
+      bottom: 14px;
+      width: 64px;
+      height: 64px;
+      z-index: 90;
       pointer-events: auto;
       cursor: pointer;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+      animation: catBob 2.6s ease-in-out infinite alternate;
     }
-    .cat-corner-left { left: 10px; width: 58px; height: 58px; }
-    .cat-corner-right { right: 10px; width: 58px; height: 58px; }
-    .cat-corner-left:active, .cat-corner-right:active { transform: scale(1.22) rotate(-6deg); }
+    .cat-corner-left { left: 10px; }
+    .cat-corner-right { right: 10px; animation-delay: -1.3s; }
+    .cat-corner-left:active, .cat-corner-right:active { transform: scale(1.25) rotate(-8deg); }
+    @keyframes catBob {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-5px); }
+    }
 
     /* Top Progress & OST Bar */
     .top-bar {
@@ -165,30 +172,34 @@
       background: #fff;
       color: #1b1035;
       border: none;
-      padding: 13px 28px;
+      padding: 13px 26px;
       border-radius: 30px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       box-shadow: 0 6px 22px rgba(0,0,0,0.25);
       transition: 0.2s;
+      position: relative;
+      z-index: 95;
     }
     .next-btn:active { transform: scale(0.95); }
 
-    /* SCREEN 0: Cover Orbs */
-    .orb-arena { position: relative; width: 280px; height: 140px; display: flex; align-items: center; justify-content: space-between; }
+    /* SCREEN 0: Cover Orbs (She = Calm, Me = Chaos) */
+    .orb-arena { position: relative; width: 290px; height: 150px; display: flex; align-items: center; justify-content: space-between; }
     .orb {
-      width: 78px; height: 78px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.84rem; font-weight: 700; cursor: pointer; touch-action: none;
-      position: relative; z-index: 2;
+      width: 96px; height: 96px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 700; cursor: pointer; touch-action: none;
+      position: relative; z-index: 2; padding: 6px;
     }
+    .orb-role { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; margin-bottom: 2px; }
+    .orb-title { font-size: 0.95rem; }
     #orb-calm { background: radial-gradient(circle, #60a5fa, #1d4ed8); box-shadow: 0 0 28px rgba(59,130,246,0.75); }
     #orb-chaos { background: radial-gradient(circle, #f87171, #b91c1c); box-shadow: 0 0 28px rgba(239,68,68,0.75); }
 
     /* EP 1: Mini Game */
     #game-box {
-      width: 100%; height: 260px; background: var(--surface); backdrop-filter: blur(8px);
+      width: 100%; height: 250px; background: var(--surface); backdrop-filter: blur(8px);
       border-radius: 20px; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.14);
     }
     #player-tiffin { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; transition: left 0.1s; }
@@ -214,20 +225,20 @@
       width: 240px; height: 10px; background: rgba(255,255,255,0.35); border-radius: 10px;
       transform: rotate(-18deg); transition: transform 0.15s; position: relative;
     }
-    .scale-bar::before { content: '⚡ Me'; position: absolute; left: 0; top: -26px; font-size: 0.82rem; color: #fca5a5; font-weight: 600; }
-    .scale-bar::after { content: '🌊 You'; position: absolute; right: 0; top: -26px; font-size: 0.82rem; color: #93c5fd; font-weight: 600; }
+    .scale-bar::before { content: '⚡ Me (Chaos)'; position: absolute; left: 0; top: -26px; font-size: 0.8rem; color: #fca5a5; font-weight: 600; }
+    .scale-bar::after { content: '🌊 You (Calm)'; position: absolute; right: 0; top: -26px; font-size: 0.8rem; color: #93c5fd; font-weight: 600; }
 
     /* EP 5: Timeline Slider */
     input[type=range] { width: 100%; accent-color: var(--gold); margin-top: 16px; }
     .map-box {
-      width: 100%; height: 180px; background: var(--surface); backdrop-filter: blur(8px);
+      width: 100%; height: 175px; background: var(--surface); backdrop-filter: blur(8px);
       border-radius: 18px; border: 1px solid rgba(255,255,255,0.14);
       display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px;
     }
 
     /* EP 6: Rain Window */
     .window-frame {
-      width: 240px; height: 280px; border-radius: 120px 120px 16px 16px;
+      width: 230px; height: 265px; border-radius: 115px 115px 16px 16px;
       background: linear-gradient(180deg, rgba(30,27,75,0.85) 0%, rgba(15,23,42,0.9) 100%);
       border: 4px solid rgba(192,132,252,0.4); position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
@@ -238,7 +249,7 @@
 
     /* EP 8: Rich Scratch Reveal Card */
     .secret-card {
-      width: 295px; height: 230px; border-radius: 20px;
+      width: 290px; height: 220px; border-radius: 20px;
       background: linear-gradient(145deg, #3b0764, #1e1b4b, #831843);
       border: 1.5px solid rgba(251, 191, 36, 0.7);
       box-shadow: 0 12px 32px rgba(192, 132, 252, 0.35);
@@ -259,13 +270,13 @@
     /* EP 9: Vaults */
     .vault-btn {
       width: 100%; background: var(--surface); backdrop-filter: blur(8px); color: #fff;
-      border: 1px solid rgba(255,255,255,0.16); padding: 15px; border-radius: 14px;
-      margin-bottom: 10px; text-align: left; font-size: 0.92rem; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.16); padding: 14px; border-radius: 14px;
+      margin-bottom: 10px; text-align: left; font-size: 0.9rem; font-weight: 600;
       cursor: pointer; display: flex; justify-content: space-between;
     }
 
     /* EP 10: Candle & Capsule + Bigger Happiest Birthday Jaan */
-    #flame { font-size: 3.3rem; cursor: pointer; animation: flicker 0.4s infinite alternate; }
+    #flame { font-size: 3.2rem; cursor: pointer; animation: flicker 0.4s infinite alternate; }
     @keyframes flicker { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.08) rotate(2deg); } }
     textarea {
       width: 100%; background: var(--surface); color: #fff; border: 1px solid rgba(255,255,255,0.2);
@@ -299,60 +310,47 @@
   <!-- Floating Hearts, Flowers & Cats Container -->
   <div id="floating-bg"></div>
 
-  <!-- Cute Little Illustrated Cat Stickers on Every Page (Tap them for a surprise!) -->
+  <!-- Cute Little Illustrated Cat Stickers on Every Page (Explicit Width & Height for Mobile) -->
   <div class="cat-corner-left" onclick="spawnCatHearts(event)" title="Meow 💜">
-    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Ears -->
-      <path d="M22 45 L16 16 L42 32 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="3"/>
-      <path d="M78 45 L84 16 L58 32 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="3"/>
+    <svg width="64" height="64" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 45 L16 16 L42 32 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="3.5"/>
+      <path d="M78 45 L84 16 L58 32 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="3.5"/>
       <path d="M24 40 L20 22 L37 33 Z" fill="#f472b6"/>
       <path d="M76 40 L80 22 L63 33 Z" fill="#f472b6"/>
-      <!-- Head -->
-      <ellipse cx="50" cy="58" rx="34" ry="28" fill="#f8fafc" stroke="#c084fc" stroke-width="3"/>
-      <!-- Eyes -->
+      <ellipse cx="50" cy="58" rx="34" ry="28" fill="#f8fafc" stroke="#c084fc" stroke-width="3.5"/>
       <circle cx="37" cy="55" r="4.5" fill="#1e1b4b"/>
       <circle cx="63" cy="55" r="4.5" fill="#1e1b4b"/>
       <circle cx="38.5" cy="53.5" r="1.5" fill="#fff"/>
       <circle cx="64.5" cy="53.5" r="1.5" fill="#fff"/>
-      <!-- Blush -->
-      <ellipse cx="28" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity="0.8"/>
-      <ellipse cx="72" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity="0.8"/>
-      <!-- Nose & Mouth -->
+      <ellipse cx="28" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity="0.85"/>
+      <ellipse cx="72" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity="0.85"/>
       <polygon points="47,62 53,62 50,66" fill="#f472b6"/>
-      <path d="M44 68 Q47 72 50 67 Q53 72 56 68" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>
-      <!-- Whiskers -->
+      <path d="M44 68 Q47 72 50 67 Q53 72 56 68" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round"/>
       <line x1="12" y1="56" x2="26" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
       <line x1="12" y1="64" x2="26" y2="63" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
       <line x1="88" y1="56" x2="74" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
       <line x1="88" y1="64" x2="74" y2="63" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
-      <!-- Little Paws -->
       <ellipse cx="36" cy="84" rx="8" ry="6" fill="#f8fafc" stroke="#c084fc" stroke-width="2.5"/>
       <ellipse cx="64" cy="84" rx="8" ry="6" fill="#f8fafc" stroke="#c084fc" stroke-width="2.5"/>
     </svg>
   </div>
 
   <div class="cat-corner-right" onclick="spawnCatHearts(event)" title="Purr ❤️">
-    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Ears -->
-      <path d="M22 45 L16 16 L42 32 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="3"/>
-      <path d="M78 45 L84 16 L58 32 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="3"/>
+    <svg width="64" height="64" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 45 L16 16 L42 32 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="3.5"/>
+      <path d="M78 45 L84 16 L58 32 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="3.5"/>
       <path d="M24 40 L20 22 L37 33 Z" fill="#fb7185"/>
       <path d="M76 40 L80 22 L63 33 Z" fill="#fb7185"/>
-      <!-- Head -->
-      <ellipse cx="50" cy="58" rx="34" ry="28" fill="#fef3c7" stroke="#fbbf24" stroke-width="3"/>
-      <!-- Cute Patch -->
+      <ellipse cx="50" cy="58" rx="34" ry="28" fill="#fef3c7" stroke="#fbbf24" stroke-width="3.5"/>
       <ellipse cx="66" cy="46" rx="12" ry="10" fill="#f59e0b" opacity="0.45"/>
-      <!-- Happy Closed Eyes -->
       <path d="M31 56 Q37 49 43 56" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round"/>
       <path d="M57 56 Q63 49 69 56" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round"/>
-      <!-- Blush -->
       <ellipse cx="28" cy="63" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
       <ellipse cx="72" cy="63" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
-      <!-- Nose & Mouth -->
       <polygon points="47,62 53,62 50,66" fill="#fb7185"/>
-      <path d="M44 68 Q47 72 50 67 Q53 72 56 68" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>
-      <!-- Tiny Heart Above Head -->
-      <text x="43" y="22" font-size="14">💜</text>
+      <path d="M44 68 Q47 72 50 67 Q53 72 56 68" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="36" cy="84" rx="8" ry="6" fill="#fef3c7" stroke="#fbbf24" stroke-width="2.5"/>
+      <ellipse cx="64" cy="84" rx="8" ry="6" fill="#fef3c7" stroke="#fbbf24" stroke-width="2.5"/>
     </svg>
   </div>
 
@@ -370,19 +368,25 @@
     </div>
   </div>
 
-  <!-- SCREEN 0: COVER LOCK -->
+  <!-- SCREEN 0: COVER LOCK (Explicitly Sreya = Calm, Me = Chaos) -->
   <div class="screen active" id="s0">
     <div>
       <div class="ep-label">2016 — 2027 • FOR SREYA 💜</div>
       <h1>Calm & Chaos</h1>
-      <p class="sub">Tap either orb (or slide them together) to start the song & begin.</p>
+      <p class="sub">You are the Calm. I am the Chaos. Tap either orb to start the song & begin.</p>
     </div>
     <div class="stage">
       <div class="orb-arena" id="arena">
-        <div class="orb" id="orb-calm">Calm</div>
-        <div class="orb" id="orb-chaos">Chaos</div>
+        <div class="orb" id="orb-calm">
+          <span class="orb-role">You • Sreya</span>
+          <span class="orb-title">The Calm 🌊</span>
+        </div>
+        <div class="orb" id="orb-chaos">
+          <span class="orb-role">Me</span>
+          <span class="orb-title">The Chaos ⚡</span>
+        </div>
       </div>
-      <small style="color:var(--muted); margin-top:16px;">Tap Calm or Chaos to Unlock ✨</small>
+      <small style="color:var(--muted); margin-top:16px;">Tap Sreya (The Calm) or Me (The Chaos) to Unlock ✨</small>
     </div>
     <div style="height:40px;"></div>
   </div>
@@ -438,10 +442,10 @@
     <div>
       <div class="ep-label">Episode 03 • Opposites</div>
       <h2>Swirl Calm & Chaos</h2>
-      <p class="sub">Drag your finger across the glowing orbs to blend blue & crimson into stardust.</p>
+      <p class="sub">Drag your finger across You (Blue) & Me (Crimson) to blend them into stardust.</p>
     </div>
     <div class="stage">
-      <canvas id="swirl-canvas" width="320" height="280"></canvas>
+      <canvas id="swirl-canvas" width="310" height="260"></canvas>
     </div>
     <button class="next-btn" onclick="goScreen(4)">Next Episode →</button>
   </div>
@@ -490,7 +494,7 @@
     </div>
     <div class="stage">
       <div class="window-frame">
-        <canvas id="rain-canvas" width="240" height="280"></canvas>
+        <canvas id="rain-canvas" width="230" height="265"></canvas>
       </div>
     </div>
     <button class="next-btn" onclick="goScreen(7)">Continue →</button>
@@ -526,7 +530,7 @@
         </div>
         <button class="claim-mini-btn" onclick="claimPass()">Claim VIP Pass on WhatsApp 💌</button>
       </div>
-      <canvas id="scratch-canvas" width="295" height="230" style="position:absolute; border-radius:20px;"></canvas>
+      <canvas id="scratch-canvas" width="290" height="220" style="position:absolute; border-radius:20px;"></canvas>
     </div>
     <button class="next-btn" onclick="goScreen(9)">Next Episode →</button>
   </div>
@@ -566,7 +570,7 @@
         <button class="next-btn" style="margin-top:8px; background:var(--gold); width:100%;" onclick="sendCapsule()">Lock & Send to Me for Safekeeping 🔒</button>
       </div>
     </div>
-    <div style="padding-bottom: 18px;">
+    <div style="padding-bottom: 24px;">
       <div class="jaan-banner">Happiest Birthday Jaan 💜🐱</div>
       <small style="color:var(--muted);">10 Years of Calm & Chaos • 2027</small>
     </div>
@@ -577,27 +581,27 @@
 
     // Continuous Floating Purple Hearts, Red Hearts, Flowers & Cute Cats
     const floatContainer = document.getElementById('floating-bg');
-    const floatIcons = ['💜', '❤️', '🌸', '🐱', '🌺', '💜', '🐾', '❤️', '🌷'];
+    const floatIcons = ['💜', '❤️', '🌸', '🐱', '🌺', '💜', '🐾', '❤️', '🌷', '🐈'];
     setInterval(() => {
       const el = document.createElement('div');
       el.className = 'floater';
       el.innerText = floatIcons[Math.floor(Math.random() * floatIcons.length)];
       el.style.left = (Math.random() * 94) + 'vw';
-      el.style.fontSize = (Math.random() * 14 + 15) + 'px';
+      el.style.fontSize = (Math.random() * 14 + 16) + 'px';
       const duration = Math.random() * 5 + 6;
       el.style.animationDuration = duration + 's';
       floatContainer.appendChild(el);
       setTimeout(() => el.remove(), duration * 1000);
-    }, 520);
+    }, 500);
 
-    // Burst of mini hearts when tapping the corner cats
+    // Burst of mini hearts & cats when tapping the corner cats
     function spawnCatHearts(e) {
       for (let i = 0; i < 6; i++) {
         const el = document.createElement('div');
         el.className = 'floater';
         el.innerText = ['💜', '🐱', '❤️', '🌸'][i % 4];
         el.style.left = Math.min(90, Math.max(5, (e.clientX / window.innerWidth * 100) + (Math.random() * 16 - 8))) + 'vw';
-        el.style.fontSize = '20px';
+        el.style.fontSize = '22px';
         el.style.animationDuration = '3.5s';
         floatContainer.appendChild(el);
         setTimeout(() => el.remove(), 3500);
@@ -712,17 +716,17 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, c.width, c.height);
 
-      const blueGlow = ctx.createRadialGradient(110, 140, 8, 110, 140, 85);
+      const blueGlow = ctx.createRadialGradient(105, 130, 8, 105, 130, 80);
       blueGlow.addColorStop(0, 'rgba(96, 165, 250, 0.85)');
       blueGlow.addColorStop(1, 'transparent');
       ctx.fillStyle = blueGlow;
-      ctx.beginPath(); ctx.arc(110, 140, 85, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(105, 130, 80, 0, Math.PI * 2); ctx.fill();
 
-      const redGlow = ctx.createRadialGradient(210, 140, 8, 210, 140, 85);
+      const redGlow = ctx.createRadialGradient(205, 130, 8, 205, 130, 80);
       redGlow.addColorStop(0, 'rgba(248, 113, 113, 0.85)');
       redGlow.addColorStop(1, 'transparent');
       ctx.fillStyle = redGlow;
-      ctx.beginPath(); ctx.arc(210, 140, 85, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(205, 130, 80, 0, Math.PI * 2); ctx.fill();
 
       c.onpointermove = (e) => {
         const r = c.getBoundingClientRect();
@@ -777,13 +781,13 @@
     function initRain() {
       const c = document.getElementById('rain-canvas');
       const ctx = c.getContext('2d');
-      const drops = Array.from({length: 35}, () => ({x: Math.random()*240, y: Math.random()*280, s: Math.random()*2+1.5}));
+      const drops = Array.from({length: 35}, () => ({x: Math.random()*230, y: Math.random()*265, s: Math.random()*2+1.5}));
       function draw() {
-        ctx.clearRect(0, 0, 240, 280);
+        ctx.clearRect(0, 0, 230, 265);
         ctx.strokeStyle = 'rgba(216,180,254,0.5)';
         drops.forEach(d => {
           ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + 10); ctx.stroke();
-          d.y += d.s; if (d.y > 280) d.y = -10;
+          d.y += d.s; if (d.y > 265) d.y = -10;
         });
         requestAnimationFrame(draw);
       }
@@ -805,10 +809,10 @@
       let scratchedPixels = 0;
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = '#c4b5fd';
-      ctx.fillRect(0, 0, 295, 230);
+      ctx.fillRect(0, 0, 290, 220);
       ctx.fillStyle = '#1e1b4b';
       ctx.font = '700 15px Plus Jakarta Sans';
-      ctx.fillText('Scratch Foil to Unlock ✨', 64, 118);
+      ctx.fillText('Scratch Foil to Unlock ✨', 62, 114);
       c.onpointermove = (e) => {
         const r = c.getBoundingClientRect();
         ctx.globalCompositeOperation = 'destination-out';

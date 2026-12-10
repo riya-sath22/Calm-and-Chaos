@@ -55,6 +55,16 @@
       100% { transform: translate(25px, -30px) scale(1.15); }
     }
 
+    /* Party Blast Confetti Canvas Overlay */
+    #party-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 200;
+    }
+
     /* Floating Hearts, Flowers & Little Cats Layer */
     #floating-bg {
       position: fixed;
@@ -240,7 +250,7 @@
     }
 
     /* EP 3 & 8 Canvas */
-    canvas { border-radius: 18px; touch-action: none; border: 1px solid rgba(255,255,255,0.15); }
+    canvas.widget-canvas { border-radius: 18px; touch-action: none; border: 1px solid rgba(255,255,255,0.15); }
 
     /* EP 4: Balance Meter */
     .scale-bar {
@@ -297,8 +307,8 @@
       cursor: pointer; display: flex; justify-content: space-between;
     }
 
-    /* EP 10: Candle & Capsule + Bigger Happiest Birthday Jaan */
-    #flame { font-size: 3rem; cursor: pointer; animation: flicker 0.4s infinite alternate; }
+    /* EP 10: Candle & Capsule + Extra-Big Happiest Birthday Jaan on Blowout */
+    #flame { font-size: 3.1rem; cursor: pointer; animation: flicker 0.4s infinite alternate; transition: 0.3s; }
     @keyframes flicker { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.08) rotate(2deg); } }
     textarea {
       width: 100%; background: var(--surface); color: #fff; border: 1px solid rgba(255,255,255,0.2);
@@ -306,7 +316,7 @@
     }
     .jaan-banner {
       font-family: 'Caveat', cursive;
-      font-size: 2.75rem;
+      font-size: 2.55rem;
       line-height: 1.05;
       font-weight: 700;
       background: linear-gradient(90deg, #fbcfe8, #f472b6, #fde68a, #e879f9);
@@ -314,11 +324,22 @@
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 0 18px rgba(244, 114, 182, 0.65));
       margin-bottom: 4px;
+      transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
       animation: popGlow 2.4s ease-in-out infinite alternate;
+    }
+    .jaan-banner.mega-celebrate {
+      font-size: 3.45rem;
+      line-height: 1.02;
+      filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.95));
+      animation: megaCelebration 0.9s ease-in-out infinite alternate;
     }
     @keyframes popGlow {
       from { transform: scale(1); }
       to { transform: scale(1.05); }
+    }
+    @keyframes megaCelebration {
+      from { transform: scale(1.02) rotate(-1.5deg); }
+      to { transform: scale(1.12) rotate(1.5deg); }
     }
   </style>
 </head>
@@ -329,11 +350,13 @@
   <div class="aurora-glow glow-2"></div>
   <div class="aurora-glow glow-3"></div>
 
+  <!-- Dual-Side Party Confetti Canvas -->
+  <canvas id="party-canvas"></canvas>
+
   <!-- Floating Hearts, Flowers & Kittens Container -->
   <div id="floating-bg"></div>
 
-  <!-- Four Cute Little Kitten Stickers on Every Page (Tap any kitten for a burst of hearts!) -->
-  <!-- Top-Left Lavender Kitten -->
+  <!-- Four Cute Little Kitten Stickers on Every Page -->
   <div class="kitten-sticker kitten-tl" onclick="spawnCatHearts(event)" title="Meow 💜">
     <svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M22 45 L16 16 L42 32 Z" fill="#f3e8ff" stroke="#a855f7" stroke-width="4"/>
@@ -350,7 +373,6 @@
     </svg>
   </div>
 
-  <!-- Top-Right Rosy Tabby Kitten -->
   <div class="kitten-sticker kitten-tr" onclick="spawnCatHearts(event)" title="Purr 🌸">
     <svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M22 45 L16 16 L42 32 Z" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>
@@ -365,7 +387,6 @@
     </svg>
   </div>
 
-  <!-- Bottom-Left White/Lavender Kitten -->
   <div class="kitten-sticker kitten-bl" onclick="spawnCatHearts(event)" title="Meow 💜">
     <svg width="58" height="58" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M22 45 L16 16 L42 32 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="3.5"/>
@@ -390,7 +411,6 @@
     </svg>
   </div>
 
-  <!-- Bottom-Right Calico/Gold Kitten -->
   <div class="kitten-sticker kitten-br" onclick="spawnCatHearts(event)" title="Purr ❤️">
     <svg width="58" height="58" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M22 45 L16 16 L42 32 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="3.5"/>
@@ -424,7 +444,7 @@
     </div>
   </div>
 
-  <!-- SCREEN 0: COVER LOCK (Explicitly Sreya = Calm, Me = Chaos) -->
+  <!-- SCREEN 0: COVER LOCK -->
   <div class="screen active" id="s0">
     <div>
       <div class="ep-label">2016 — 2027 • FOR SREYA 💜</div>
@@ -507,7 +527,7 @@
       <p class="sub">Drag your finger across You (Blue) & Me (Crimson) to blend them into stardust.</p>
     </div>
     <div class="stage">
-      <canvas id="swirl-canvas" width="310" height="250"></canvas>
+      <canvas class="widget-canvas" id="swirl-canvas" width="310" height="250"></canvas>
     </div>
     <div class="nav-row">
       <button class="prev-btn" onclick="goScreen(2)">← Back</button>
@@ -607,7 +627,7 @@
         </div>
         <button class="claim-mini-btn" onclick="claimPass()">Claim VIP Pass on WhatsApp 💌</button>
       </div>
-      <canvas id="scratch-canvas" width="285" height="215" style="position:absolute; border-radius:20px;"></canvas>
+      <canvas class="widget-canvas" id="scratch-canvas" width="285" height="215" style="position:absolute; border-radius:20px;"></canvas>
     </div>
     <div class="nav-row">
       <button class="prev-btn" onclick="goScreen(7)">← Back</button>
@@ -648,13 +668,13 @@
     </div>
     <div class="stage">
       <div id="flame" onclick="blowFlame()">🕯️</div>
-      <div id="wish-box" style="display:none; width:100%; margin-top:10px;">
+      <div id="wish-box" style="display:none; width:100%; margin-top:8px;">
         <textarea id="capsule-text" rows="2" placeholder="Write one wish or note for your 2027 self..."></textarea>
         <button class="next-btn" style="margin-top:8px; background:var(--gold); width:100%;" onclick="sendCapsule()">Lock & Send to Me for Safekeeping 🔒</button>
       </div>
     </div>
-    <div style="padding-bottom: 14px;">
-      <div class="jaan-banner">Happiest Birthday Jaan 💜🐱</div>
+    <div style="padding-bottom: 12px;">
+      <div class="jaan-banner" id="jaan-banner">Happiest Birthday Jaan 💜🐱</div>
       <div style="margin-bottom: 6px;"><small style="color:var(--muted);">10 Years of Calm & Chaos</small></div>
       <div class="nav-row">
         <button class="prev-btn" onclick="goScreen(9)">← Back</button>
@@ -919,12 +939,77 @@
       window.open(`https://wa.me/916281677359?text=${msg}`, '_blank');
     }
 
-    // Ep 10 Blow Candle & Send Capsule
-    function blowFlame() {
-      document.getElementById('flame').innerText = '💨';
-      document.getElementById('flame').style.animation = 'none';
-      document.getElementById('wish-box').style.display = 'block';
+    // Dual-Side Party Confetti Blast Engine
+    function triggerPartyBlast() {
+      const canvas = document.getElementById('party-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#f472b6', '#c084fc', '#fbbf24', '#60a5fa', '#f87171', '#34d399', '#fde68a'];
+      const particles = [];
+
+      // Create 90 confetti pieces blasting from Left & Right edges
+      for (let i = 0; i < 90; i++) {
+        const fromLeft = i % 2 === 0;
+        particles.push({
+          x: fromLeft ? 10 : canvas.width - 10,
+          y: canvas.height * 0.72,
+          vx: fromLeft ? (Math.random() * 11 + 4) : -(Math.random() * 11 + 4),
+          vy: -(Math.random() * 14 + 7),
+          size: Math.random() * 8 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+          isCircle: Math.random() > 0.5
+        });
+      }
+
+      let frame = 0;
+      function animateBlast() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35; // gravity
+          p.vx *= 0.985; // air drag
+          p.rotation += p.vRot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          if (p.isCircle) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          }
+          ctx.restore();
+        });
+
+        if (frame < 160) {
+          requestAnimationFrame(animateBlast);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateBlast();
     }
+
+    // Ep 10 Blow Candle -> Mega Banner + Dual-Side Party Blast
+    function blowFlame() {
+      const flame = document.getElementById('flame');
+      flame.innerText = '🎉🥳🎉';
+      flame.style.animation = 'none';
+      document.getElementById('wish-box').style.display = 'block';
+      document.getElementById('jaan-banner').classList.add('mega-celebrate');
+      triggerPartyBlast();
+      setTimeout(triggerPartyBlast, 450); // Second celebratory wave
+    }
+
     function sendCapsule() {
       const msg = encodeURIComponent('2027 Time Capsule Wish: ' + (document.getElementById('capsule-text').value || 'Happiest Birthday Jaan!'));
       window.open(`https://wa.me/916281677359?text=${msg}`, '_blank');

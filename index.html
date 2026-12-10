@@ -76,12 +76,9 @@
       100% { transform: translateY(-110dvh) rotate(360deg) scale(1.2); opacity: 0; }
     }
 
-    /* Cute Little Cat Stickers on Every Page */
-    .cat-corner-left, .cat-corner-right {
+    /* Four Cute Little Kitten Stickers Around Every Page */
+    .kitten-sticker {
       position: fixed;
-      bottom: 14px;
-      width: 64px;
-      height: 64px;
       z-index: 90;
       pointer-events: auto;
       cursor: pointer;
@@ -89,9 +86,11 @@
       filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
       animation: catBob 2.6s ease-in-out infinite alternate;
     }
-    .cat-corner-left { left: 10px; }
-    .cat-corner-right { right: 10px; animation-delay: -1.3s; }
-    .cat-corner-left:active, .cat-corner-right:active { transform: scale(1.25) rotate(-8deg); }
+    .kitten-sticker:active { transform: scale(1.25) rotate(-8deg); }
+    .kitten-bl { bottom: 12px; left: 8px; width: 58px; height: 58px; }
+    .kitten-br { bottom: 12px; right: 8px; width: 58px; height: 58px; animation-delay: -1.1s; }
+    .kitten-tl { top: 58px; left: 8px; width: 48px; height: 48px; animation-delay: -0.6s; }
+    .kitten-tr { top: 58px; right: 8px; width: 48px; height: 48px; animation-delay: -1.8s; }
     @keyframes catBob {
       from { transform: translateY(0px); }
       to { transform: translateY(-5px); }
@@ -142,7 +141,7 @@
       align-items: center;
       text-align: center;
       height: 100dvh;
-      padding: 64px 22px 34px;
+      padding: 66px 24px 32px;
       max-width: 500px;
       width: 100%;
       margin: 0 auto;
@@ -154,8 +153,8 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
     .ep-label { font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
-    h1, h2 { font-family: 'Playfair Display', serif; font-size: 1.75rem; line-height: 1.2; margin: 6px 0; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
-    .sub { font-size: 0.9rem; color: var(--muted); max-width: 340px; }
+    h1, h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; line-height: 1.2; margin: 5px 0; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .sub { font-size: 0.88rem; color: var(--muted); max-width: 330px; }
 
     .stage {
       width: 100%;
@@ -164,18 +163,41 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      margin: 10px 0;
+      margin: 8px 0;
       position: relative;
     }
+
+    /* Navigation Row (Previous + Next Buttons) */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      z-index: 95;
+    }
+    .prev-btn {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 12px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .prev-btn:active { transform: scale(0.95); }
 
     .next-btn {
       background: #fff;
       color: #1b1035;
       border: none;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 30px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       box-shadow: 0 6px 22px rgba(0,0,0,0.25);
       transition: 0.2s;
@@ -199,7 +221,7 @@
 
     /* EP 1: Mini Game */
     #game-box {
-      width: 100%; height: 250px; background: var(--surface); backdrop-filter: blur(8px);
+      width: 100%; height: 245px; background: var(--surface); backdrop-filter: blur(8px);
       border-radius: 20px; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.14);
     }
     #player-tiffin { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; transition: left 0.1s; }
@@ -231,14 +253,14 @@
     /* EP 5: Timeline Slider */
     input[type=range] { width: 100%; accent-color: var(--gold); margin-top: 16px; }
     .map-box {
-      width: 100%; height: 175px; background: var(--surface); backdrop-filter: blur(8px);
+      width: 100%; height: 170px; background: var(--surface); backdrop-filter: blur(8px);
       border-radius: 18px; border: 1px solid rgba(255,255,255,0.14);
       display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px;
     }
 
     /* EP 6: Rain Window */
     .window-frame {
-      width: 230px; height: 265px; border-radius: 115px 115px 16px 16px;
+      width: 225px; height: 255px; border-radius: 115px 115px 16px 16px;
       background: linear-gradient(180deg, rgba(30,27,75,0.85) 0%, rgba(15,23,42,0.9) 100%);
       border: 4px solid rgba(192,132,252,0.4); position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
@@ -249,7 +271,7 @@
 
     /* EP 8: Rich Scratch Reveal Card */
     .secret-card {
-      width: 290px; height: 220px; border-radius: 20px;
+      width: 285px; height: 215px; border-radius: 20px;
       background: linear-gradient(145deg, #3b0764, #1e1b4b, #831843);
       border: 1.5px solid rgba(251, 191, 36, 0.7);
       box-shadow: 0 12px 32px rgba(192, 132, 252, 0.35);
@@ -276,7 +298,7 @@
     }
 
     /* EP 10: Candle & Capsule + Bigger Happiest Birthday Jaan */
-    #flame { font-size: 3.2rem; cursor: pointer; animation: flicker 0.4s infinite alternate; }
+    #flame { font-size: 3rem; cursor: pointer; animation: flicker 0.4s infinite alternate; }
     @keyframes flicker { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.08) rotate(2deg); } }
     textarea {
       width: 100%; background: var(--surface); color: #fff; border: 1px solid rgba(255,255,255,0.2);
@@ -307,12 +329,45 @@
   <div class="aurora-glow glow-2"></div>
   <div class="aurora-glow glow-3"></div>
 
-  <!-- Floating Hearts, Flowers & Cats Container -->
+  <!-- Floating Hearts, Flowers & Kittens Container -->
   <div id="floating-bg"></div>
 
-  <!-- Cute Little Illustrated Cat Stickers on Every Page (Explicit Width & Height for Mobile) -->
-  <div class="cat-corner-left" onclick="spawnCatHearts(event)" title="Meow 💜">
-    <svg width="64" height="64" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Four Cute Little Kitten Stickers on Every Page (Tap any kitten for a burst of hearts!) -->
+  <!-- Top-Left Lavender Kitten -->
+  <div class="kitten-sticker kitten-tl" onclick="spawnCatHearts(event)" title="Meow 💜">
+    <svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 45 L16 16 L42 32 Z" fill="#f3e8ff" stroke="#a855f7" stroke-width="4"/>
+      <path d="M78 45 L84 16 L58 32 Z" fill="#f3e8ff" stroke="#a855f7" stroke-width="4"/>
+      <ellipse cx="50" cy="58" rx="34" ry="28" fill="#f3e8ff" stroke="#a855f7" stroke-width="4"/>
+      <circle cx="37" cy="55" r="4.5" fill="#1e1b4b"/>
+      <circle cx="63" cy="55" r="4.5" fill="#1e1b4b"/>
+      <circle cx="38.5" cy="53.5" r="1.5" fill="#fff"/>
+      <circle cx="64.5" cy="53.5" r="1.5" fill="#fff"/>
+      <ellipse cx="28" cy="63" rx="5" ry="3" fill="#f472b6" opacity="0.7"/>
+      <ellipse cx="72" cy="63" rx="5" ry="3" fill="#f472b6" opacity="0.7"/>
+      <polygon points="47,62 53,62 50,66" fill="#ec4899"/>
+      <path d="M44 68 Q47 72 50 67 Q53 72 56 68" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Top-Right Rosy Tabby Kitten -->
+  <div class="kitten-sticker kitten-tr" onclick="spawnCatHearts(event)" title="Purr 🌸">
+    <svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 45 L16 16 L42 32 Z" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>
+      <path d="M78 45 L84 16 L58 32 Z" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>
+      <ellipse cx="50" cy="58" rx="34" ry="28" fill="#ffe4e6" stroke="#fb7185" stroke-width="4"/>
+      <path d="M31 56 Q37 49 43 56" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M57 56 Q63 49 69 56" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="28" cy="63" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
+      <ellipse cx="72" cy="63" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
+      <polygon points="47,62 53,62 50,66" fill="#f43f5e"/>
+      <path d="M44 68 Q47 72 50 67 Q53 72 56 68" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Bottom-Left White/Lavender Kitten -->
+  <div class="kitten-sticker kitten-bl" onclick="spawnCatHearts(event)" title="Meow 💜">
+    <svg width="58" height="58" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M22 45 L16 16 L42 32 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="3.5"/>
       <path d="M78 45 L84 16 L58 32 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="3.5"/>
       <path d="M24 40 L20 22 L37 33 Z" fill="#f472b6"/>
@@ -335,8 +390,9 @@
     </svg>
   </div>
 
-  <div class="cat-corner-right" onclick="spawnCatHearts(event)" title="Purr ❤️">
-    <svg width="64" height="64" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bottom-Right Calico/Gold Kitten -->
+  <div class="kitten-sticker kitten-br" onclick="spawnCatHearts(event)" title="Purr ❤️">
+    <svg width="58" height="58" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M22 45 L16 16 L42 32 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="3.5"/>
       <path d="M78 45 L84 16 L58 32 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="3.5"/>
       <path d="M24 40 L20 22 L37 33 Z" fill="#fb7185"/>
@@ -407,7 +463,10 @@
         </div>
       </div>
     </div>
-    <button class="next-btn" onclick="goScreen(2)">Next Episode →</button>
+    <div class="nav-row">
+      <button class="prev-btn" onclick="goScreen(0)">← Back</button>
+      <button class="next-btn" onclick="goScreen(2)">Next Episode →</button>
+    </div>
   </div>
 
   <!-- EPISODE 2: TIFFIN BUILDER -->
@@ -434,7 +493,10 @@
         <small>Screenshot this & redeem anytime. Zero sharing allowed.</small>
       </div>
     </div>
-    <button class="next-btn" onclick="goScreen(3)">Next Episode →</button>
+    <div class="nav-row">
+      <button class="prev-btn" onclick="goScreen(1)">← Back</button>
+      <button class="next-btn" onclick="goScreen(3)">Next Episode →</button>
+    </div>
   </div>
 
   <!-- EPISODE 3: CALM & CHAOS SWIRL CANVAS -->
@@ -445,9 +507,12 @@
       <p class="sub">Drag your finger across You (Blue) & Me (Crimson) to blend them into stardust.</p>
     </div>
     <div class="stage">
-      <canvas id="swirl-canvas" width="310" height="260"></canvas>
+      <canvas id="swirl-canvas" width="310" height="250"></canvas>
     </div>
-    <button class="next-btn" onclick="goScreen(4)">Next Episode →</button>
+    <div class="nav-row">
+      <button class="prev-btn" onclick="goScreen(2)">← Back</button>
+      <button class="next-btn" onclick="goScreen(4)">Next Episode →</button>
+    </div>
   </div>
 
   <!-- EPISODE 4: HOLD TO BALANCE -->
@@ -464,7 +529,10 @@
         ontouchstart="holdScale(true)" ontouchend="holdScale(false)">Hold to Balance</button>
       <p id="scale-msg" style="font-size:0.82rem; color:var(--gold); margin-top:12px; opacity:0;">Balanced. Just like you always did.</p>
     </div>
-    <button class="next-btn" onclick="goScreen(5)">Next Episode →</button>
+    <div class="nav-row">
+      <button class="prev-btn" onclick="goScreen(3)">← Back</button>
+      <button class="next-btn" onclick="goScreen(5)">Next Episode →</button>
+    </div>
   </div>
 
   <!-- EPISODE 5: DISTANCE SLIDER -->
@@ -482,7 +550,10 @@
       </div>
       <input type="range" min="2016" max="2026" value="2016" oninput="updateYear(this.value)">
     </div>
-    <button class="next-btn" onclick="goScreen(6)">Next Episode →</button>
+    <div class="nav-row">
+      <button class="prev-btn" onclick="goScreen(4)">← Back</button>
+      <button class="next-btn" onclick="goScreen(6)">Next Episode →</button>
+    </div>
   </div>
 
   <!-- EPISODE 6: QUIET COMPANY -->
@@ -494,10 +565,13 @@
     </div>
     <div class="stage">
       <div class="window-frame">
-        <canvas id="rain-canvas" width="230" height="265"></canvas>
+        <canvas id="rain-canvas" width="225" height="255"></canvas>
       </div>
     </div>
-    <button class="next-btn" onclick="goScreen(7)">Continue →</button>
+    <div class="nav-row">
+      <button class="prev-btn" onclick="goScreen(5)">← Back</button>
+      <button class="next-btn" onclick="goScreen(7)">Continue →</button>
+    </div>
   </div>
 
   <!-- EPISODE 7: RELEASE A LANTERN -->
@@ -511,7 +585,10 @@
       <div id="lantern" onclick="releaseLantern()">🏮</div>
       <small id="lantern-hint" style="color:var(--muted); margin-top:12px;">Tap the lantern</small>
     </div>
-    <button class="next-btn" onclick="goScreen(8)">Next Episode →</button>
+    <div class="nav-row">
+      <button class="prev-btn" onclick="goScreen(6)">← Back</button>
+      <button class="next-btn" onclick="goScreen(8)">Next Episode →</button>
+    </div>
   </div>
 
   <!-- EPISODE 8: SCRATCH OFF KEEPSAKE -->
@@ -530,9 +607,12 @@
         </div>
         <button class="claim-mini-btn" onclick="claimPass()">Claim VIP Pass on WhatsApp 💌</button>
       </div>
-      <canvas id="scratch-canvas" width="290" height="220" style="position:absolute; border-radius:20px;"></canvas>
+      <canvas id="scratch-canvas" width="285" height="215" style="position:absolute; border-radius:20px;"></canvas>
     </div>
-    <button class="next-btn" onclick="goScreen(9)">Next Episode →</button>
+    <div class="nav-row">
+      <button class="prev-btn" onclick="goScreen(7)">← Back</button>
+      <button class="next-btn" onclick="goScreen(9)">Next Episode →</button>
+    </div>
   </div>
 
   <!-- EPISODE 9: 24/7 VAULT -->
@@ -553,7 +633,10 @@
         <span>💭 "3 AM overthinking ping"</span><span>→</span>
       </a>
     </div>
-    <button class="next-btn" onclick="goScreen(10)">Final Episode →</button>
+    <div class="nav-row">
+      <button class="prev-btn" onclick="goScreen(8)">← Back</button>
+      <button class="next-btn" onclick="goScreen(10)">Final Episode →</button>
+    </div>
   </div>
 
   <!-- EPISODE 10: CANDLE & TIME CAPSULE -->
@@ -570,18 +653,21 @@
         <button class="next-btn" style="margin-top:8px; background:var(--gold); width:100%;" onclick="sendCapsule()">Lock & Send to Me for Safekeeping 🔒</button>
       </div>
     </div>
-    <div style="padding-bottom: 24px;">
+    <div style="padding-bottom: 14px;">
       <div class="jaan-banner">Happiest Birthday Jaan 💜🐱</div>
-      <small style="color:var(--muted);">10 Years of Calm & Chaos • 2027</small>
+      <div style="margin-bottom: 6px;"><small style="color:var(--muted);">10 Years of Calm & Chaos</small></div>
+      <div class="nav-row">
+        <button class="prev-btn" onclick="goScreen(9)">← Back</button>
+      </div>
     </div>
   </div>
 
   <script>
     const ost = document.getElementById('bg-ost');
 
-    // Continuous Floating Purple Hearts, Red Hearts, Flowers & Cute Cats
+    // Continuous Floating Purple Hearts, Red Hearts, Flowers & Cute Kittens
     const floatContainer = document.getElementById('floating-bg');
-    const floatIcons = ['💜', '❤️', '🌸', '🐱', '🌺', '💜', '🐾', '❤️', '🌷', '🐈'];
+    const floatIcons = ['💜', '🐱', '❤️', '🌸', '🐈', '🌺', '💜', '🐾', '❤️', '🌷', '🐱'];
     setInterval(() => {
       const el = document.createElement('div');
       el.className = 'floater';
@@ -592,14 +678,14 @@
       el.style.animationDuration = duration + 's';
       floatContainer.appendChild(el);
       setTimeout(() => el.remove(), duration * 1000);
-    }, 500);
+    }, 480);
 
-    // Burst of mini hearts & cats when tapping the corner cats
+    // Burst of mini hearts & kittens when tapping any corner kitten
     function spawnCatHearts(e) {
       for (let i = 0; i < 6; i++) {
         const el = document.createElement('div');
         el.className = 'floater';
-        el.innerText = ['💜', '🐱', '❤️', '🌸'][i % 4];
+        el.innerText = ['💜', '🐱', '❤️', '🐾'][i % 4];
         el.style.left = Math.min(90, Math.max(5, (e.clientX / window.innerWidth * 100) + (Math.random() * 16 - 8))) + 'vw';
         el.style.fontSize = '22px';
         el.style.animationDuration = '3.5s';
@@ -677,7 +763,7 @@
       gameTimer = setInterval(() => {
         sec++;
         hand.style.left = (Math.random() * 75 + 10) + '%';
-        hand.style.top = (sec % 2 === 0 ? '170px' : '20px');
+        hand.style.top = (sec % 2 === 0 ? '165px' : '20px');
         if (sec >= 10) {
           clearInterval(gameTimer);
           document.getElementById('game-overlay').innerHTML = '<h3>2016 Badge Unlocked!</h3><p style="font-size:0.85rem;color:#ccc;margin-top:6px;">Lost lunch, gained a best friend.</p>';
@@ -716,17 +802,17 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, c.width, c.height);
 
-      const blueGlow = ctx.createRadialGradient(105, 130, 8, 105, 130, 80);
+      const blueGlow = ctx.createRadialGradient(105, 125, 8, 105, 125, 80);
       blueGlow.addColorStop(0, 'rgba(96, 165, 250, 0.85)');
       blueGlow.addColorStop(1, 'transparent');
       ctx.fillStyle = blueGlow;
-      ctx.beginPath(); ctx.arc(105, 130, 80, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(105, 125, 80, 0, Math.PI * 2); ctx.fill();
 
-      const redGlow = ctx.createRadialGradient(205, 130, 8, 205, 130, 80);
+      const redGlow = ctx.createRadialGradient(205, 125, 8, 205, 125, 80);
       redGlow.addColorStop(0, 'rgba(248, 113, 113, 0.85)');
       redGlow.addColorStop(1, 'transparent');
       ctx.fillStyle = redGlow;
-      ctx.beginPath(); ctx.arc(205, 130, 80, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(205, 125, 80, 0, Math.PI * 2); ctx.fill();
 
       c.onpointermove = (e) => {
         const r = c.getBoundingClientRect();
@@ -781,13 +867,13 @@
     function initRain() {
       const c = document.getElementById('rain-canvas');
       const ctx = c.getContext('2d');
-      const drops = Array.from({length: 35}, () => ({x: Math.random()*230, y: Math.random()*265, s: Math.random()*2+1.5}));
+      const drops = Array.from({length: 35}, () => ({x: Math.random()*225, y: Math.random()*255, s: Math.random()*2+1.5}));
       function draw() {
-        ctx.clearRect(0, 0, 230, 265);
+        ctx.clearRect(0, 0, 225, 255);
         ctx.strokeStyle = 'rgba(216,180,254,0.5)';
         drops.forEach(d => {
           ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + 10); ctx.stroke();
-          d.y += d.s; if (d.y > 265) d.y = -10;
+          d.y += d.s; if (d.y > 255) d.y = -10;
         });
         requestAnimationFrame(draw);
       }
@@ -809,10 +895,10 @@
       let scratchedPixels = 0;
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = '#c4b5fd';
-      ctx.fillRect(0, 0, 290, 220);
+      ctx.fillRect(0, 0, 285, 215);
       ctx.fillStyle = '#1e1b4b';
       ctx.font = '700 15px Plus Jakarta Sans';
-      ctx.fillText('Scratch Foil to Unlock ✨', 62, 114);
+      ctx.fillText('Scratch Foil to Unlock ✨', 60, 112);
       c.onpointermove = (e) => {
         const r = c.getBoundingClientRect();
         ctx.globalCompositeOperation = 'destination-out';

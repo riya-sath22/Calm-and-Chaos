@@ -14,6 +14,7 @@
       --calm: #3b82f6;
       --chaos: #ef4444;
       --gold: #f59e0b;
+      --purple: #a855f7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -25,6 +26,29 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      position: relative;
+    }
+
+    /* Floating Hearts & Flowers Background Layer */
+    #floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .floater {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.55;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.35));
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-110dvh) rotate(360deg) scale(1.15); opacity: 0; }
     }
 
     /* Top Progress & OST Bar */
@@ -60,7 +84,7 @@
       color: #e5e7eb;
       cursor: pointer;
     }
-    .eq-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--calm); animation: pulse 1.2s infinite; }
+    .eq-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple); animation: pulse 1.2s infinite; }
     @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.5; } }
 
     /* Screen Container */
@@ -75,6 +99,8 @@
       max-width: 500px;
       width: 100%;
       margin: 0 auto;
+      position: relative;
+      z-index: 10;
       animation: fadeIn 0.45s ease;
     }
     .screen.active { display: flex; }
@@ -112,9 +138,9 @@
     /* SCREEN 0: Cover Orbs */
     .orb-arena { position: relative; width: 280px; height: 140px; display: flex; align-items: center; justify-content: space-between; }
     .orb {
-      width: 72px; height: 72px; border-radius: 50%;
+      width: 76px; height: 76px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.78rem; font-weight: 700; cursor: grab; touch-action: none;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer; touch-action: none;
       position: relative; z-index: 2;
     }
     #orb-calm { background: radial-gradient(circle, #60a5fa, #1d4ed8); box-shadow: 0 0 25px rgba(59,130,246,0.6); }
@@ -122,7 +148,7 @@
 
     /* EP 1: Mini Game */
     #game-box {
-      width: 100%; height: 260px; background: var(--surface); border-radius: 20px;
+      width: 100%; height: 260px; background: rgba(24,27,36,0.9); border-radius: 20px;
       position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);
     }
     #player-tiffin { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; transition: left 0.1s; }
@@ -131,10 +157,10 @@
     /* EP 2: Tiffin Builder */
     .food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
     .food-item {
-      background: var(--surface); padding: 12px 6px; border-radius: 14px; font-size: 0.85rem;
+      background: rgba(24,27,36,0.9); padding: 12px 6px; border-radius: 14px; font-size: 0.85rem;
       border: 1px solid rgba(255,255,255,0.08); cursor: pointer;
     }
-    .food-item.selected { border-color: var(--gold); background: rgba(245,158,11,0.15); }
+    .food-item.selected { border-color: var(--gold); background: rgba(245,158,11,0.18); }
     .voucher-card {
       display: none; background: linear-gradient(135deg, #f59e0b, #d97706); color: #111;
       padding: 20px; border-radius: 18px; width: 100%; text-align: left;
@@ -154,7 +180,7 @@
     /* EP 5: Timeline Slider */
     input[type=range] { width: 100%; accent-color: var(--gold); margin-top: 16px; }
     .map-box {
-      width: 100%; height: 180px; background: var(--surface); border-radius: 18px;
+      width: 100%; height: 180px; background: rgba(24,27,36,0.9); border-radius: 18px;
       display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px;
     }
 
@@ -169,9 +195,29 @@
     /* EP 7: Lantern */
     #lantern { font-size: 4.5rem; transition: transform 2s ease-out, filter 0.3s; cursor: pointer; }
 
+    /* EP 8: Rich Scratch Reveal Card */
+    .secret-card {
+      width: 295px; height: 230px; border-radius: 20px;
+      background: linear-gradient(145deg, #2e1065, #1e1b4b, #701a75);
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.3);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 16px; text-align: center;
+    }
+    .secret-badge {
+      background: rgba(245, 158, 11, 0.22); color: #fcd34d;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px;
+      padding: 4px 10px; border-radius: 20px; margin-bottom: 6px;
+    }
+    .claim-mini-btn {
+      margin-top: 10px; background: var(--gold); color: #111;
+      border: none; padding: 7px 14px; border-radius: 20px;
+      font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+
     /* EP 9: Vaults */
     .vault-btn {
-      width: 100%; background: var(--surface); color: #fff; border: 1px solid rgba(255,255,255,0.1);
+      width: 100%; background: rgba(24,27,36,0.9); color: #fff; border: 1px solid rgba(255,255,255,0.1);
       padding: 15px; border-radius: 14px; margin-bottom: 10px; text-align: left;
       font-size: 0.92rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between;
     }
@@ -180,12 +226,22 @@
     #flame { font-size: 3.5rem; cursor: pointer; animation: flicker 0.4s infinite alternate; }
     @keyframes flicker { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.08) rotate(2deg); } }
     textarea {
-      width: 100%; background: var(--surface); color: #fff; border: 1px solid rgba(255,255,255,0.15);
+      width: 100%; background: rgba(24,27,36,0.95); color: #fff; border: 1px solid rgba(255,255,255,0.15);
       border-radius: 14px; padding: 12px; font-family: inherit; font-size: 0.9rem; margin-top: 10px;
+    }
+    .jaan-banner {
+      font-family: 'Caveat', cursive;
+      font-size: 1.85rem;
+      color: #f472b6;
+      text-shadow: 0 0 14px rgba(244, 114, 182, 0.45);
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
+
+  <!-- Floating Hearts & Flowers Container -->
+  <div id="floating-bg"></div>
 
   <!-- Background OST Audio -->
   <audio id="bg-ost" loop preload="auto">
@@ -204,16 +260,16 @@
   <!-- SCREEN 0: COVER LOCK -->
   <div class="screen active" id="s0">
     <div>
-      <div class="ep-label">2016 — 2027 • FOR SREYA</div>
+      <div class="ep-label">2016 — 2027 • FOR SREYA 💜</div>
       <h1>Calm & Chaos</h1>
-      <p class="sub">Slide the two orbs together to unlock the soundtrack & begin.</p>
+      <p class="sub">Slide the two orbs together (or tap either orb) to unlock the soundtrack & begin.</p>
     </div>
     <div class="stage">
       <div class="orb-arena" id="arena">
         <div class="orb" id="orb-calm">Calm</div>
         <div class="orb" id="orb-chaos">Chaos</div>
       </div>
-      <small style="color:var(--muted); margin-top:16px;">Drag Calm toward Chaos ↔</small>
+      <small style="color:var(--muted); margin-top:16px;">Drag Calm toward Chaos or Tap ↔</small>
     </div>
     <div style="height:40px;"></div>
   </div>
@@ -315,7 +371,7 @@
   <!-- EPISODE 6: QUIET COMPANY -->
   <div class="screen" id="s6">
     <div>
-      <div class="ep-label">Episode 06 • May 2026</div>
+      <div class="ep-label">Episode 06 • 2026</div>
       <h2>Quiet Company</h2>
       <p class="sub">No buttons to press. No words needed. Just sitting beside you.</p>
     </div>
@@ -346,15 +402,18 @@
     <div>
       <div class="ep-label">Episode 08 • Irreplaceable</div>
       <h2>Scratch to Reveal</h2>
-      <p class="sub">Rub your finger across the silver card below.</p>
+      <p class="sub">Rub your finger across the silver foil to unlock your secret pass.</p>
     </div>
     <div class="stage" style="position:relative;">
-      <div style="width:280px; height:200px; border-radius:18px; background:linear-gradient(135deg,#1e3a8a,#7f1d1d); display:flex; flex-direction:column; justify-content:center; align-items:center; padding:16px;">
-        <div style="font-size:1.8rem;">🌊 ⚡</div>
-        <div style="font-family:'Playfair Display',serif; font-size:1.25rem; margin-top:6px;">Est. 2016 • Rare & Steady</div>
-        <small style="color:#e5e7eb; margin-top:4px;">1 of 1 — Sreya</small>
+      <div class="secret-card">
+        <div class="secret-badge">✨ VIP LIFETIME PASS • 1 OF 1 ✨</div>
+        <div style="font-size:1.5rem;">💜 🌸 ❤️</div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.15rem; margin-top:4px; color:#fff;">
+          No matter the year or distance, you will always have a permanent home with me.
+        </div>
+        <button class="claim-mini-btn" onclick="claimPass()">Claim VIP Pass on WhatsApp 💌</button>
       </div>
-      <canvas id="scratch-canvas" width="280" height="200" style="position:absolute; border-radius:18px;"></canvas>
+      <canvas id="scratch-canvas" width="295" height="230" style="position:absolute; border-radius:20px;"></canvas>
     </div>
     <button class="next-btn" onclick="goScreen(9)">Next Episode →</button>
   </div>
@@ -367,14 +426,13 @@
       <p class="sub">Tapping any vault opens a direct pre-filled ping to me.</p>
     </div>
     <div class="stage">
-      <!-- Replace 919876543210 with your 10-digit number prefixed with 91 -->
-      <a class="vault-btn" style="text-decoration:none;" href="https://wa.me/919876543210?text=Hey%2C%20I%20don%27t%20want%20to%20talk%20much%2C%20just%20sit%20with%20me%20today." target="_blank">
+      <a class="vault-btn" style="text-decoration:none;" href="https://wa.me/916281677359?text=Hey%2C%20I%20don%27t%20want%20to%20talk%20much%2C%20just%20sit%20with%20me%20today." target="_blank">
         <span>🌙 "Just sit with me today"</span><span>→</span>
       </a>
-      <a class="vault-btn" style="text-decoration:none;" href="https://wa.me/919876543210?text=I%20need%20a%20distraction.%20Bring%20good%20food%20immediately." target="_blank">
+      <a class="vault-btn" style="text-decoration:none;" href="https://wa.me/916281677359?text=I%20need%20a%20distraction.%20Bring%20good%20food%20immediately." target="_blank">
         <span>🍔 "Need a distraction + food"</span><span>→</span>
       </a>
-      <a class="vault-btn" style="text-decoration:none;" href="https://wa.me/919876543210?text=3%20AM%20overthinking.%20Are%20you%20awake%3F" target="_blank">
+      <a class="vault-btn" style="text-decoration:none;" href="https://wa.me/916281677359?text=3%20AM%20overthinking.%20Are%20you%20awake%3F" target="_blank">
         <span>💭 "3 AM overthinking ping"</span><span>→</span>
       </a>
     </div>
@@ -386,20 +444,38 @@
     <div>
       <div class="ep-label">Episode 10 • 2027 & Beyond</div>
       <h2>Make a Wish, Sreya</h2>
-      <p class="sub">Tap the flame to blow it out, then lock a wish for 2036.</p>
+      <p class="sub">Tap the flame to blow it out, then lock a wish for 2027.</p>
     </div>
     <div class="stage">
       <div id="flame" onclick="blowFlame()">🕯️</div>
       <div id="wish-box" style="display:none; width:100%; margin-top:12px;">
-        <textarea id="capsule-text" rows="3" placeholder="Write one wish or note for your 2036 self..."></textarea>
+        <textarea id="capsule-text" rows="3" placeholder="Write one wish or note for your 2027 self..."></textarea>
         <button class="next-btn" style="margin-top:10px; background:var(--gold); width:100%;" onclick="sendCapsule()">Lock & Send to Me for Safekeeping 🔒</button>
       </div>
     </div>
-    <small style="color:var(--muted);">Happy Birthday • 10 Years of Calm & Chaos</small>
+    <div>
+      <div class="jaan-banner">Happiest Birthday Jaan 💜🌸</div>
+      <small style="color:var(--muted);">10 Years of Calm & Chaos • 2027</small>
+    </div>
   </div>
 
   <script>
     const ost = document.getElementById('bg-ost');
+
+    // Continuous Floating Purple Hearts, Red Hearts & Flowers
+    const floatContainer = document.getElementById('floating-bg');
+    const floatIcons = ['💜', '❤️', '🌸', '🌺', '💜', '🌷', '❤️'];
+    setInterval(() => {
+      const el = document.createElement('div');
+      el.className = 'floater';
+      el.innerText = floatIcons[Math.floor(Math.random() * floatIcons.length)];
+      el.style.left = (Math.random() * 96) + 'vw';
+      el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+      const duration = Math.random() * 5 + 6;
+      el.style.animationDuration = duration + 's';
+      floatContainer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }, 650);
 
     // Build Progress Segments
     const track = document.getElementById('prog-track');
@@ -434,24 +510,35 @@
       }
     }
 
-    // Cover Orb Drag Unlock
+    // Cover Orb Drag OR Tap Unlock
     const calmOrb = document.getElementById('orb-calm');
-    let dragging = false;
-    calmOrb.addEventListener('pointerdown', () => dragging = true);
+    const chaosOrb = document.getElementById('orb-chaos');
+    let dragging = false, moved = false;
+
+    function unlockExperience() {
+      ost.volume = 0.45;
+      ost.play().catch(() => {});
+      goScreen(1);
+    }
+
+    calmOrb.addEventListener('pointerdown', () => { dragging = true; moved = false; });
     window.addEventListener('pointermove', (e) => {
       if (!dragging) return;
+      moved = true;
       const arena = document.getElementById('arena').getBoundingClientRect();
-      let x = e.clientX - arena.left - 36;
-      x = Math.max(0, Math.min(x, 208));
+      let x = e.clientX - arena.left - 38;
+      x = Math.max(0, Math.min(x, 204));
       calmOrb.style.transform = `translateX(${x}px)`;
-      if (x > 145) {
+      if (x > 135) {
         dragging = false;
-        ost.volume = 0.45;
-        ost.play().catch(() => {});
-        goScreen(1);
+        unlockExperience();
       }
     });
-    window.addEventListener('pointerup', () => dragging = false);
+    window.addEventListener('pointerup', () => {
+      if (dragging && !moved) unlockExperience();
+      dragging = false;
+    });
+    chaosOrb.addEventListener('click', unlockExperience);
 
     // Ep 1 Mini Game
     let tiffinX = 50, gameTimer;
@@ -543,7 +630,7 @@
       2023: 'B.Tech Year 1 • Fewer Calls, Never Forgotten',
       2024: 'B.Tech Year 2 • Quietly Rooting From Afar',
       2025: 'B.Tech Year 3 • Miles Apart, Still Connected',
-      2026: 'May 2026 • Back By Your Side (0 km)'
+      2026: '2026 • Back By Your Side (0 km)'
     };
     function updateYear(y) {
       document.getElementById('year-display').innerText = y;
@@ -581,19 +668,31 @@
     function initScratch() {
       const c = document.getElementById('scratch-canvas');
       const ctx = c.getContext('2d');
+      let scratchedPixels = 0;
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = '#9ca3af';
-      ctx.fillRect(0, 0, 280, 200);
+      ctx.fillRect(0, 0, 295, 230);
       ctx.fillStyle = '#1f2937';
-      ctx.font = '600 14px Plus Jakarta Sans';
-      ctx.fillText('Scratch Foil Here ✨', 78, 105);
+      ctx.font = '700 15px Plus Jakarta Sans';
+      ctx.fillText('Scratch Foil to Unlock ✨', 64, 118);
       c.onpointermove = (e) => {
         const r = c.getBoundingClientRect();
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
-        ctx.arc(e.clientX - r.left, e.clientY - r.top, 22, 0, Math.PI * 2);
+        ctx.arc(e.clientX - r.left, e.clientY - r.top, 24, 0, Math.PI * 2);
         ctx.fill();
+        scratchedPixels++;
+        if (scratchedPixels > 45) {
+          c.style.pointerEvents = 'none';
+          c.style.transition = 'opacity 0.6s';
+          c.style.opacity = '0';
+        }
       };
+    }
+
+    function claimPass() {
+      const msg = encodeURIComponent('I just unlocked my 1-of-1 VIP Lifetime Pass! 💜🌸');
+      window.open(`https://wa.me/916281677359?text=${msg}`, '_blank');
     }
 
     // Ep 10 Blow Candle & Send Capsule
@@ -603,8 +702,8 @@
       document.getElementById('wish-box').style.display = 'block';
     }
     function sendCapsule() {
-      const msg = encodeURIComponent('2036 Time Capsule Wish: ' + (document.getElementById('capsule-text').value || 'Happy Birthday!'));
-      window.open(`https://wa.me/919876543210?text=${msg}`, '_blank');
+      const msg = encodeURIComponent('2027 Time Capsule Wish: ' + (document.getElementById('capsule-text').value || 'Happiest Birthday Jaan!'));
+      window.open(`https://wa.me/916281677359?text=${msg}`, '_blank');
     }
   </script>
 </body>

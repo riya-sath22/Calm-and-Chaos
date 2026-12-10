@@ -7,29 +7,55 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1117;
-      --surface: #181b24;
-      --text: #f4f4f6;
-      --muted: #9ca3af;
+      --surface: rgba(24, 22, 42, 0.72);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
       --calm: #3b82f6;
       --chaos: #ef4444;
-      --gold: #f59e0b;
-      --purple: #a855f7;
+      --gold: #fbbf24;
+      --purple: #c084fc;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+    /* Rich Animated Twilight Aurora Background (Replaces Plain Black) */
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
       color: var(--text);
       height: 100dvh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       position: relative;
+      background: linear-gradient(-45deg, #1b1035, #311042, #172554, #4c1d4b, #1e1b4b);
+      background-size: 400% 400%;
+      animation: auroraShift 14s ease infinite;
+    }
+    @keyframes auroraShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
-    /* Floating Hearts & Flowers Background Layer */
+    /* Ambient Glowing Bokeh Orbs in Background */
+    .aurora-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: driftGlow 10s ease-in-out infinite alternate;
+    }
+    .glow-1 { width: 260px; height: 260px; background: #9333ea; top: -40px; left: -50px; }
+    .glow-2 { width: 280px; height: 280px; background: #e11d48; bottom: -60px; right: -40px; animation-delay: -4s; }
+    .glow-3 { width: 220px; height: 220px; background: #2563eb; top: 40%; left: 30%; animation-delay: -7s; }
+    @keyframes driftGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, -30px) scale(1.15); }
+    }
+
+    /* Floating Hearts & Flowers Layer */
     #floating-bg {
       position: fixed;
       inset: 0;
@@ -40,15 +66,14 @@
     .floater {
       position: absolute;
       bottom: -40px;
-      opacity: 0.55;
       animation: floatUp linear forwards;
-      filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.35));
+      filter: drop-shadow(0 0 8px rgba(216, 180, 254, 0.45));
     }
     @keyframes floatUp {
       0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
-      15% { opacity: 0.65; }
-      85% { opacity: 0.55; }
-      100% { transform: translateY(-110dvh) rotate(360deg) scale(1.15); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-110dvh) rotate(360deg) scale(1.2); opacity: 0; }
     }
 
     /* Top Progress & OST Bar */
@@ -57,7 +82,7 @@
       top: 0; left: 0; right: 0;
       padding: 12px 16px;
       z-index: 100;
-      background: linear-gradient(180deg, rgba(15,17,23,0.95) 0%, rgba(15,17,23,0) 100%);
+      background: linear-gradient(180deg, rgba(19, 12, 38, 0.85) 0%, rgba(19, 12, 38, 0) 100%);
     }
     .progress-track {
       display: flex;
@@ -67,7 +92,7 @@
     .prog-seg {
       height: 3px;
       flex: 1;
-      background: rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.22);
       border-radius: 4px;
       transition: background 0.3s;
     }
@@ -76,15 +101,16 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255,255,255,0.08);
-      backdrop-filter: blur(8px);
-      padding: 5px 12px;
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 6px 14px;
       border-radius: 20px;
-      font-size: 0.75rem;
-      color: #e5e7eb;
+      font-size: 0.76rem;
+      color: #fff;
       cursor: pointer;
     }
-    .eq-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple); animation: pulse 1.2s infinite; }
+    .eq-dot { width: 8px; height: 8px; border-radius: 50%; background: #f472b6; animation: pulse 1.2s infinite; }
     @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.5; } }
 
     /* Screen Container */
@@ -107,7 +133,7 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
     .ep-label { font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
-    h1, h2 { font-family: 'Playfair Display', serif; font-size: 1.75rem; line-height: 1.2; margin: 6px 0; }
+    h1, h2 { font-family: 'Playfair Display', serif; font-size: 1.75rem; line-height: 1.2; margin: 6px 0; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
     .sub { font-size: 0.9rem; color: var(--muted); max-width: 340px; }
 
     .stage {
@@ -123,14 +149,14 @@
 
     .next-btn {
       background: #fff;
-      color: #0f1117;
+      color: #1b1035;
       border: none;
       padding: 13px 28px;
       border-radius: 30px;
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(255,255,255,0.15);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.25);
       transition: 0.2s;
     }
     .next-btn:active { transform: scale(0.95); }
@@ -138,18 +164,18 @@
     /* SCREEN 0: Cover Orbs */
     .orb-arena { position: relative; width: 280px; height: 140px; display: flex; align-items: center; justify-content: space-between; }
     .orb {
-      width: 76px; height: 76px; border-radius: 50%;
+      width: 78px; height: 78px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.82rem; font-weight: 700; cursor: pointer; touch-action: none;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; touch-action: none;
       position: relative; z-index: 2;
     }
-    #orb-calm { background: radial-gradient(circle, #60a5fa, #1d4ed8); box-shadow: 0 0 25px rgba(59,130,246,0.6); }
-    #orb-chaos { background: radial-gradient(circle, #f87171, #b91c1c); box-shadow: 0 0 25px rgba(239,68,68,0.6); }
+    #orb-calm { background: radial-gradient(circle, #60a5fa, #1d4ed8); box-shadow: 0 0 28px rgba(59,130,246,0.75); }
+    #orb-chaos { background: radial-gradient(circle, #f87171, #b91c1c); box-shadow: 0 0 28px rgba(239,68,68,0.75); }
 
     /* EP 1: Mini Game */
     #game-box {
-      width: 100%; height: 260px; background: rgba(24,27,36,0.9); border-radius: 20px;
-      position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);
+      width: 100%; height: 260px; background: var(--surface); backdrop-filter: blur(8px);
+      border-radius: 20px; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.14);
     }
     #player-tiffin { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; transition: left 0.1s; }
     #thief-hand { position: absolute; top: -40px; font-size: 2rem; }
@@ -157,38 +183,39 @@
     /* EP 2: Tiffin Builder */
     .food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
     .food-item {
-      background: rgba(24,27,36,0.9); padding: 12px 6px; border-radius: 14px; font-size: 0.85rem;
-      border: 1px solid rgba(255,255,255,0.08); cursor: pointer;
+      background: var(--surface); backdrop-filter: blur(8px); padding: 12px 6px; border-radius: 14px; font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.14); cursor: pointer;
     }
-    .food-item.selected { border-color: var(--gold); background: rgba(245,158,11,0.18); }
+    .food-item.selected { border-color: var(--gold); background: rgba(251,191,36,0.24); }
     .voucher-card {
-      display: none; background: linear-gradient(135deg, #f59e0b, #d97706); color: #111;
+      display: none; background: linear-gradient(135deg, #fbbf24, #d97706); color: #111;
       padding: 20px; border-radius: 18px; width: 100%; text-align: left;
     }
 
     /* EP 3 & 8 Canvas */
-    canvas { border-radius: 18px; background: var(--surface); touch-action: none; }
+    canvas { border-radius: 18px; touch-action: none; border: 1px solid rgba(255,255,255,0.15); }
 
     /* EP 4: Balance Meter */
     .scale-bar {
-      width: 240px; height: 10px; background: #374151; border-radius: 10px;
+      width: 240px; height: 10px; background: rgba(255,255,255,0.35); border-radius: 10px;
       transform: rotate(-18deg); transition: transform 0.15s; position: relative;
     }
-    .scale-bar::before { content: '⚡ Me'; position: absolute; left: 0; top: -26px; font-size: 0.8rem; color: var(--chaos); }
-    .scale-bar::after { content: '🌊 You'; position: absolute; right: 0; top: -26px; font-size: 0.8rem; color: var(--calm); }
+    .scale-bar::before { content: '⚡ Me'; position: absolute; left: 0; top: -26px; font-size: 0.82rem; color: #fca5a5; font-weight: 600; }
+    .scale-bar::after { content: '🌊 You'; position: absolute; right: 0; top: -26px; font-size: 0.82rem; color: #93c5fd; font-weight: 600; }
 
     /* EP 5: Timeline Slider */
     input[type=range] { width: 100%; accent-color: var(--gold); margin-top: 16px; }
     .map-box {
-      width: 100%; height: 180px; background: rgba(24,27,36,0.9); border-radius: 18px;
+      width: 100%; height: 180px; background: var(--surface); backdrop-filter: blur(8px);
+      border-radius: 18px; border: 1px solid rgba(255,255,255,0.14);
       display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px;
     }
 
     /* EP 6: Rain Window */
     .window-frame {
       width: 240px; height: 280px; border-radius: 120px 120px 16px 16px;
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      border: 4px solid #334155; position: relative; overflow: hidden;
+      background: linear-gradient(180deg, rgba(30,27,75,0.85) 0%, rgba(15,23,42,0.9) 100%);
+      border: 4px solid rgba(192,132,252,0.4); position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
 
@@ -198,14 +225,14 @@
     /* EP 8: Rich Scratch Reveal Card */
     .secret-card {
       width: 295px; height: 230px; border-radius: 20px;
-      background: linear-gradient(145deg, #2e1065, #1e1b4b, #701a75);
-      border: 1.5px solid rgba(245, 158, 11, 0.65);
-      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.3);
+      background: linear-gradient(145deg, #3b0764, #1e1b4b, #831843);
+      border: 1.5px solid rgba(251, 191, 36, 0.7);
+      box-shadow: 0 12px 32px rgba(192, 132, 252, 0.35);
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       padding: 16px; text-align: center;
     }
     .secret-badge {
-      background: rgba(245, 158, 11, 0.22); color: #fcd34d;
+      background: rgba(251, 191, 36, 0.22); color: #fde68a;
       font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px;
       padding: 4px 10px; border-radius: 20px; margin-bottom: 6px;
     }
@@ -217,34 +244,40 @@
 
     /* EP 9: Vaults */
     .vault-btn {
-      width: 100%; background: rgba(24,27,36,0.9); color: #fff; border: 1px solid rgba(255,255,255,0.1);
-      padding: 15px; border-radius: 14px; margin-bottom: 10px; text-align: left;
-      font-size: 0.92rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between;
+      width: 100%; background: var(--surface); backdrop-filter: blur(8px); color: #fff;
+      border: 1px solid rgba(255,255,255,0.16); padding: 15px; border-radius: 14px;
+      margin-bottom: 10px; text-align: left; font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; display: flex; justify-content: space-between;
     }
 
     /* EP 10: Candle & Capsule */
     #flame { font-size: 3.5rem; cursor: pointer; animation: flicker 0.4s infinite alternate; }
     @keyframes flicker { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.08) rotate(2deg); } }
     textarea {
-      width: 100%; background: rgba(24,27,36,0.95); color: #fff; border: 1px solid rgba(255,255,255,0.15);
+      width: 100%; background: var(--surface); color: #fff; border: 1px solid rgba(255,255,255,0.2);
       border-radius: 14px; padding: 12px; font-family: inherit; font-size: 0.9rem; margin-top: 10px;
     }
     .jaan-banner {
       font-family: 'Caveat', cursive;
-      font-size: 1.85rem;
-      color: #f472b6;
-      text-shadow: 0 0 14px rgba(244, 114, 182, 0.45);
+      font-size: 1.9rem;
+      color: #f9a8d4;
+      text-shadow: 0 0 16px rgba(244, 114, 182, 0.6);
       margin-top: 4px;
     }
   </style>
 </head>
 <body>
 
+  <!-- Ambient Twilight Aurora Glows -->
+  <div class="aurora-glow glow-1"></div>
+  <div class="aurora-glow glow-2"></div>
+  <div class="aurora-glow glow-3"></div>
+
   <!-- Floating Hearts & Flowers Container -->
   <div id="floating-bg"></div>
 
   <!-- Background OST Audio -->
-  <audio id="bg-ost" loop preload="auto">
+  <audio id="bg-ost" loop preload="auto" playsinline>
     <source src="WhatsApp%20Audio%202026-12-10%20at%2010.47.45%20PM.mpeg" type="audio/mpeg">
   </audio>
 
@@ -253,7 +286,7 @@
     <div class="progress-track" id="prog-track"></div>
     <div class="ost-pill" onclick="toggleAudio()">
       <span class="eq-dot" id="eq-dot"></span>
-      <span id="ost-label">OST Playing • Tap to Mute</span>
+      <span id="ost-label">Tap to Play OST 🎵</span>
     </div>
   </div>
 
@@ -262,14 +295,14 @@
     <div>
       <div class="ep-label">2016 — 2027 • FOR SREYA 💜</div>
       <h1>Calm & Chaos</h1>
-      <p class="sub">Slide the two orbs together (or tap either orb) to unlock the soundtrack & begin.</p>
+      <p class="sub">Tap either orb (or slide them together) to start the song & begin.</p>
     </div>
     <div class="stage">
       <div class="orb-arena" id="arena">
         <div class="orb" id="orb-calm">Calm</div>
         <div class="orb" id="orb-chaos">Chaos</div>
       </div>
-      <small style="color:var(--muted); margin-top:16px;">Drag Calm toward Chaos or Tap ↔</small>
+      <small style="color:var(--muted); margin-top:16px;">Tap Calm or Chaos to Unlock ✨</small>
     </div>
     <div style="height:40px;"></div>
   </div>
@@ -285,7 +318,7 @@
       <div id="game-box" onclick="moveTiffin(event)">
         <div id="thief-hand">🖐️</div>
         <div id="player-tiffin">🍱</div>
-        <div id="game-overlay" style="position:absolute; inset:0; background:rgba(15,17,23,0.85); display:flex; flex-direction:column; justify-content:center; align-items:center; padding:16px;">
+        <div id="game-overlay" style="position:absolute; inset:0; background:rgba(20,14,42,0.85); display:flex; flex-direction:column; justify-content:center; align-items:center; padding:16px;">
           <button class="next-btn" onclick="startGame(event)">Start 10s Defense</button>
         </div>
       </div>
@@ -325,7 +358,7 @@
     <div>
       <div class="ep-label">Episode 03 • Opposites</div>
       <h2>Swirl Calm & Chaos</h2>
-      <p class="sub">Drag your finger across the canvas to blend blue & crimson.</p>
+      <p class="sub">Drag your finger across the glowing orbs to blend blue & crimson into stardust.</p>
     </div>
     <div class="stage">
       <canvas id="swirl-canvas" width="320" height="280"></canvas>
@@ -406,10 +439,10 @@
     </div>
     <div class="stage" style="position:relative;">
       <div class="secret-card">
-        <div class="secret-badge">✨ VIP LIFETIME PASS • 1 OF 1 ✨</div>
+        <div class="secret-badge">✨ RARE & STEADY • 1 OF 1 ✨</div>
         <div style="font-size:1.5rem;">💜 🌸 ❤️</div>
-        <div style="font-family:'Playfair Display',serif; font-size:1.15rem; margin-top:4px; color:#fff;">
-          No matter the year or distance, you will always have a permanent home with me.
+        <div style="font-family:'Playfair Display',serif; font-size:1.12rem; margin-top:4px; color:#fff;">
+          10 years of chaos, calm, and unspoken understanding—you are genuinely one of one, Sreya.
         </div>
         <button class="claim-mini-btn" onclick="claimPass()">Claim VIP Pass on WhatsApp 💌</button>
       </div>
@@ -464,18 +497,18 @@
 
     // Continuous Floating Purple Hearts, Red Hearts & Flowers
     const floatContainer = document.getElementById('floating-bg');
-    const floatIcons = ['💜', '❤️', '🌸', '🌺', '💜', '🌷', '❤️'];
+    const floatIcons = ['💜', '❤️', '🌸', '🌺', '💜', '🌷', '❤️', '✨'];
     setInterval(() => {
       const el = document.createElement('div');
       el.className = 'floater';
       el.innerText = floatIcons[Math.floor(Math.random() * floatIcons.length)];
       el.style.left = (Math.random() * 96) + 'vw';
-      el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+      el.style.fontSize = (Math.random() * 14 + 15) + 'px';
       const duration = Math.random() * 5 + 6;
       el.style.animationDuration = duration + 's';
       floatContainer.appendChild(el);
       setTimeout(() => el.remove(), duration * 1000);
-    }, 650);
+    }, 550);
 
     // Build Progress Segments
     const track = document.getElementById('prog-track');
@@ -498,11 +531,23 @@
       if (num === 8) initScratch();
     }
 
+    function playOstSafely() {
+      ost.volume = 0.6;
+      const p = ost.play();
+      if (p !== undefined) {
+        p.then(() => {
+          document.getElementById('ost-label').innerText = 'OST Playing • Tap to Mute';
+          document.getElementById('eq-dot').style.opacity = '1';
+        }).catch(() => {
+          document.getElementById('ost-label').innerText = 'Tap Here to Play Song 🎵';
+          document.getElementById('eq-dot').style.opacity = '0.3';
+        });
+      }
+    }
+
     function toggleAudio() {
       if (ost.paused) {
-        ost.play();
-        document.getElementById('ost-label').innerText = 'OST Playing • Tap to Mute';
-        document.getElementById('eq-dot').style.opacity = '1';
+        playOstSafely();
       } else {
         ost.pause();
         document.getElementById('ost-label').innerText = 'OST Paused • Tap to Play';
@@ -510,35 +555,13 @@
       }
     }
 
-    // Cover Orb Drag OR Tap Unlock
-    const calmOrb = document.getElementById('orb-calm');
-    const chaosOrb = document.getElementById('orb-chaos');
-    let dragging = false, moved = false;
-
+    // Cover Orb Direct Click / Touch Unlock (Mobile Friendly)
     function unlockExperience() {
-      ost.volume = 0.45;
-      ost.play().catch(() => {});
+      playOstSafely();
       goScreen(1);
     }
-
-    calmOrb.addEventListener('pointerdown', () => { dragging = true; moved = false; });
-    window.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      moved = true;
-      const arena = document.getElementById('arena').getBoundingClientRect();
-      let x = e.clientX - arena.left - 38;
-      x = Math.max(0, Math.min(x, 204));
-      calmOrb.style.transform = `translateX(${x}px)`;
-      if (x > 135) {
-        dragging = false;
-        unlockExperience();
-      }
-    });
-    window.addEventListener('pointerup', () => {
-      if (dragging && !moved) unlockExperience();
-      dragging = false;
-    });
-    chaosOrb.addEventListener('click', unlockExperience);
+    document.getElementById('orb-calm').addEventListener('click', unlockExperience);
+    document.getElementById('orb-chaos').addEventListener('click', unlockExperience);
 
     // Ep 1 Mini Game
     let tiffinX = 50, gameTimer;
@@ -584,21 +607,41 @@
       document.getElementById('voucher-card').style.display = 'block';
     }
 
-    // Ep 3 Swirl Canvas
+    // Ep 3 Pre-Painted Nebula + Interactive Swirl Canvas
     function initSwirl() {
       const c = document.getElementById('swirl-canvas');
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#181b24';
+
+      // Base cosmic gradient so canvas is never blank
+      const bgGrad = ctx.createLinearGradient(0, 0, c.width, c.height);
+      bgGrad.addColorStop(0, '#1e1b4b');
+      bgGrad.addColorStop(1, '#3b0764');
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, c.width, c.height);
+
+      // Pre-painted Calm (Blue) & Chaos (Crimson) glowing spheres
+      const blueGlow = ctx.createRadialGradient(110, 140, 8, 110, 140, 85);
+      blueGlow.addColorStop(0, 'rgba(96, 165, 250, 0.85)');
+      blueGlow.addColorStop(1, 'transparent');
+      ctx.fillStyle = blueGlow;
+      ctx.beginPath(); ctx.arc(110, 140, 85, 0, Math.PI * 2); ctx.fill();
+
+      const redGlow = ctx.createRadialGradient(210, 140, 8, 210, 140, 85);
+      redGlow.addColorStop(0, 'rgba(248, 113, 113, 0.85)');
+      redGlow.addColorStop(1, 'transparent');
+      ctx.fillStyle = redGlow;
+      ctx.beginPath(); ctx.arc(210, 140, 85, 0, Math.PI * 2); ctx.fill();
+
+      // Interactive finger/mouse blending
       c.onpointermove = (e) => {
         const r = c.getBoundingClientRect();
         const x = e.clientX - r.left, y = e.clientY - r.top;
-        const grad = ctx.createRadialGradient(x, y, 2, x, y, 36);
-        grad.addColorStop(0, 'rgba(59,130,246,0.35)');
-        grad.addColorStop(0.5, 'rgba(239,68,68,0.25)');
+        const grad = ctx.createRadialGradient(x, y, 2, x, y, 42);
+        grad.addColorStop(0, 'rgba(216, 180, 254, 0.45)');
+        grad.addColorStop(0.5, 'rgba(59, 130, 246, 0.25)');
         grad.addColorStop(1, 'transparent');
         ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.arc(x, y, 36, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, 42, 0, Math.PI * 2); ctx.fill();
       };
     }
 
@@ -646,7 +689,7 @@
       const drops = Array.from({length: 35}, () => ({x: Math.random()*240, y: Math.random()*280, s: Math.random()*2+1.5}));
       function draw() {
         ctx.clearRect(0, 0, 240, 280);
-        ctx.strokeStyle = 'rgba(147,197,253,0.45)';
+        ctx.strokeStyle = 'rgba(216,180,254,0.5)';
         drops.forEach(d => {
           ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + 10); ctx.stroke();
           d.y += d.s; if (d.y > 280) d.y = -10;
@@ -659,7 +702,7 @@
     // Ep 7 Lantern
     function releaseLantern() {
       const l = document.getElementById('lantern');
-      l.style.filter = 'drop-shadow(0 0 25px #f59e0b)';
+      l.style.filter = 'drop-shadow(0 0 25px #fbbf24)';
       l.style.transform = 'translateY(-220px) scale(0.6)';
       document.getElementById('lantern-hint').innerText = 'Rising into the night sky ✨';
     }
@@ -670,9 +713,9 @@
       const ctx = c.getContext('2d');
       let scratchedPixels = 0;
       ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = '#9ca3af';
+      ctx.fillStyle = '#c4b5fd';
       ctx.fillRect(0, 0, 295, 230);
-      ctx.fillStyle = '#1f2937';
+      ctx.fillStyle = '#1e1b4b';
       ctx.font = '700 15px Plus Jakarta Sans';
       ctx.fillText('Scratch Foil to Unlock ✨', 64, 118);
       c.onpointermove = (e) => {
@@ -691,7 +734,7 @@
     }
 
     function claimPass() {
-      const msg = encodeURIComponent('I just unlocked my 1-of-1 VIP Lifetime Pass! 💜🌸');
+      const msg = encodeURIComponent('I just unlocked my 1-of-1 Rare & Steady Pass! 💜🌸');
       window.open(`https://wa.me/916281677359?text=${msg}`, '_blank');
     }
 

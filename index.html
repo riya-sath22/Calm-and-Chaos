@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>10 Years of Calm & Chaos | For Sreya</title>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --surface: rgba(24, 22, 42, 0.72);
@@ -18,7 +18,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
 
-    /* Rich Animated Twilight Aurora Background (Replaces Plain Black) */
+    /* Rich Animated Twilight Aurora Background */
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text);
@@ -37,7 +37,7 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Ambient Glowing Bokeh Orbs in Background */
+    /* Ambient Glowing Bokeh Orbs */
     .aurora-glow {
       position: fixed;
       border-radius: 50%;
@@ -55,7 +55,7 @@
       100% { transform: translate(25px, -30px) scale(1.15); }
     }
 
-    /* Floating Hearts & Flowers Layer */
+    /* Floating Hearts, Flowers & Little Cats Layer */
     #floating-bg {
       position: fixed;
       inset: 0;
@@ -71,10 +71,24 @@
     }
     @keyframes floatUp {
       0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
-      15% { opacity: 0.75; }
-      85% { opacity: 0.65; }
+      15% { opacity: 0.78; }
+      85% { opacity: 0.68; }
       100% { transform: translateY(-110dvh) rotate(360deg) scale(1.2); opacity: 0; }
     }
+
+    /* Cute Little Corner Cat Stickers (Visible on Every Page) */
+    .cat-corner-left, .cat-corner-right {
+      position: fixed;
+      bottom: 8px;
+      z-index: 50;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+    }
+    .cat-corner-left { left: 10px; width: 58px; height: 58px; }
+    .cat-corner-right { right: 10px; width: 58px; height: 58px; }
+    .cat-corner-left:active, .cat-corner-right:active { transform: scale(1.22) rotate(-6deg); }
 
     /* Top Progress & OST Bar */
     .top-bar {
@@ -121,7 +135,7 @@
       align-items: center;
       text-align: center;
       height: 100dvh;
-      padding: 64px 22px 28px;
+      padding: 64px 22px 34px;
       max-width: 500px;
       width: 100%;
       margin: 0 auto;
@@ -143,7 +157,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      margin: 12px 0;
+      margin: 10px 0;
       position: relative;
     }
 
@@ -250,19 +264,28 @@
       cursor: pointer; display: flex; justify-content: space-between;
     }
 
-    /* EP 10: Candle & Capsule */
-    #flame { font-size: 3.5rem; cursor: pointer; animation: flicker 0.4s infinite alternate; }
+    /* EP 10: Candle & Capsule + Bigger Happiest Birthday Jaan */
+    #flame { font-size: 3.3rem; cursor: pointer; animation: flicker 0.4s infinite alternate; }
     @keyframes flicker { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.08) rotate(2deg); } }
     textarea {
       width: 100%; background: var(--surface); color: #fff; border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 14px; padding: 12px; font-family: inherit; font-size: 0.9rem; margin-top: 10px;
+      border-radius: 14px; padding: 10px; font-family: inherit; font-size: 0.88rem; margin-top: 8px;
     }
     .jaan-banner {
       font-family: 'Caveat', cursive;
-      font-size: 1.9rem;
-      color: #f9a8d4;
-      text-shadow: 0 0 16px rgba(244, 114, 182, 0.6);
-      margin-top: 4px;
+      font-size: 2.75rem;
+      line-height: 1.05;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fbcfe8, #f472b6, #fde68a, #e879f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(244, 114, 182, 0.65));
+      margin-bottom: 4px;
+      animation: popGlow 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes popGlow {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
     }
   </style>
 </head>
@@ -273,8 +296,65 @@
   <div class="aurora-glow glow-2"></div>
   <div class="aurora-glow glow-3"></div>
 
-  <!-- Floating Hearts & Flowers Container -->
+  <!-- Floating Hearts, Flowers & Cats Container -->
   <div id="floating-bg"></div>
+
+  <!-- Cute Little Illustrated Cat Stickers on Every Page (Tap them for a surprise!) -->
+  <div class="cat-corner-left" onclick="spawnCatHearts(event)" title="Meow 💜">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ears -->
+      <path d="M22 45 L16 16 L42 32 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="3"/>
+      <path d="M78 45 L84 16 L58 32 Z" fill="#f8fafc" stroke="#c084fc" stroke-width="3"/>
+      <path d="M24 40 L20 22 L37 33 Z" fill="#f472b6"/>
+      <path d="M76 40 L80 22 L63 33 Z" fill="#f472b6"/>
+      <!-- Head -->
+      <ellipse cx="50" cy="58" rx="34" ry="28" fill="#f8fafc" stroke="#c084fc" stroke-width="3"/>
+      <!-- Eyes -->
+      <circle cx="37" cy="55" r="4.5" fill="#1e1b4b"/>
+      <circle cx="63" cy="55" r="4.5" fill="#1e1b4b"/>
+      <circle cx="38.5" cy="53.5" r="1.5" fill="#fff"/>
+      <circle cx="64.5" cy="53.5" r="1.5" fill="#fff"/>
+      <!-- Blush -->
+      <ellipse cx="28" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity="0.8"/>
+      <ellipse cx="72" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity="0.8"/>
+      <!-- Nose & Mouth -->
+      <polygon points="47,62 53,62 50,66" fill="#f472b6"/>
+      <path d="M44 68 Q47 72 50 67 Q53 72 56 68" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Whiskers -->
+      <line x1="12" y1="56" x2="26" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+      <line x1="12" y1="64" x2="26" y2="63" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+      <line x1="88" y1="56" x2="74" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+      <line x1="88" y1="64" x2="74" y2="63" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+      <!-- Little Paws -->
+      <ellipse cx="36" cy="84" rx="8" ry="6" fill="#f8fafc" stroke="#c084fc" stroke-width="2.5"/>
+      <ellipse cx="64" cy="84" rx="8" ry="6" fill="#f8fafc" stroke="#c084fc" stroke-width="2.5"/>
+    </svg>
+  </div>
+
+  <div class="cat-corner-right" onclick="spawnCatHearts(event)" title="Purr ❤️">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ears -->
+      <path d="M22 45 L16 16 L42 32 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="3"/>
+      <path d="M78 45 L84 16 L58 32 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="3"/>
+      <path d="M24 40 L20 22 L37 33 Z" fill="#fb7185"/>
+      <path d="M76 40 L80 22 L63 33 Z" fill="#fb7185"/>
+      <!-- Head -->
+      <ellipse cx="50" cy="58" rx="34" ry="28" fill="#fef3c7" stroke="#fbbf24" stroke-width="3"/>
+      <!-- Cute Patch -->
+      <ellipse cx="66" cy="46" rx="12" ry="10" fill="#f59e0b" opacity="0.45"/>
+      <!-- Happy Closed Eyes -->
+      <path d="M31 56 Q37 49 43 56" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M57 56 Q63 49 69 56" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- Blush -->
+      <ellipse cx="28" cy="63" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
+      <ellipse cx="72" cy="63" rx="5" ry="3" fill="#fda4af" opacity="0.85"/>
+      <!-- Nose & Mouth -->
+      <polygon points="47,62 53,62 50,66" fill="#fb7185"/>
+      <path d="M44 68 Q47 72 50 67 Q53 72 56 68" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Tiny Heart Above Head -->
+      <text x="43" y="22" font-size="14">💜</text>
+    </svg>
+  </div>
 
   <!-- Background OST Audio -->
   <audio id="bg-ost" loop preload="auto" playsinline>
@@ -440,7 +520,7 @@
     <div class="stage" style="position:relative;">
       <div class="secret-card">
         <div class="secret-badge">✨ RARE & STEADY • 1 OF 1 ✨</div>
-        <div style="font-size:1.5rem;">💜 🌸 ❤️</div>
+        <div style="font-size:1.5rem;">💜 🐱 ❤️</div>
         <div style="font-family:'Playfair Display',serif; font-size:1.12rem; margin-top:4px; color:#fff;">
           10 years of chaos, calm, and unspoken understanding—you are genuinely one of one, Sreya.
         </div>
@@ -481,13 +561,13 @@
     </div>
     <div class="stage">
       <div id="flame" onclick="blowFlame()">🕯️</div>
-      <div id="wish-box" style="display:none; width:100%; margin-top:12px;">
-        <textarea id="capsule-text" rows="3" placeholder="Write one wish or note for your 2027 self..."></textarea>
-        <button class="next-btn" style="margin-top:10px; background:var(--gold); width:100%;" onclick="sendCapsule()">Lock & Send to Me for Safekeeping 🔒</button>
+      <div id="wish-box" style="display:none; width:100%; margin-top:10px;">
+        <textarea id="capsule-text" rows="2" placeholder="Write one wish or note for your 2027 self..."></textarea>
+        <button class="next-btn" style="margin-top:8px; background:var(--gold); width:100%;" onclick="sendCapsule()">Lock & Send to Me for Safekeeping 🔒</button>
       </div>
     </div>
-    <div>
-      <div class="jaan-banner">Happiest Birthday Jaan 💜🌸</div>
+    <div style="padding-bottom: 18px;">
+      <div class="jaan-banner">Happiest Birthday Jaan 💜🐱</div>
       <small style="color:var(--muted);">10 Years of Calm & Chaos • 2027</small>
     </div>
   </div>
@@ -495,20 +575,34 @@
   <script>
     const ost = document.getElementById('bg-ost');
 
-    // Continuous Floating Purple Hearts, Red Hearts & Flowers
+    // Continuous Floating Purple Hearts, Red Hearts, Flowers & Cute Cats
     const floatContainer = document.getElementById('floating-bg');
-    const floatIcons = ['💜', '❤️', '🌸', '🌺', '💜', '🌷', '❤️', '✨'];
+    const floatIcons = ['💜', '❤️', '🌸', '🐱', '🌺', '💜', '🐾', '❤️', '🌷'];
     setInterval(() => {
       const el = document.createElement('div');
       el.className = 'floater';
       el.innerText = floatIcons[Math.floor(Math.random() * floatIcons.length)];
-      el.style.left = (Math.random() * 96) + 'vw';
+      el.style.left = (Math.random() * 94) + 'vw';
       el.style.fontSize = (Math.random() * 14 + 15) + 'px';
       const duration = Math.random() * 5 + 6;
       el.style.animationDuration = duration + 's';
       floatContainer.appendChild(el);
       setTimeout(() => el.remove(), duration * 1000);
-    }, 550);
+    }, 520);
+
+    // Burst of mini hearts when tapping the corner cats
+    function spawnCatHearts(e) {
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('div');
+        el.className = 'floater';
+        el.innerText = ['💜', '🐱', '❤️', '🌸'][i % 4];
+        el.style.left = Math.min(90, Math.max(5, (e.clientX / window.innerWidth * 100) + (Math.random() * 16 - 8))) + 'vw';
+        el.style.fontSize = '20px';
+        el.style.animationDuration = '3.5s';
+        floatContainer.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+    }
 
     // Build Progress Segments
     const track = document.getElementById('prog-track');
@@ -555,7 +649,7 @@
       }
     }
 
-    // Cover Orb Direct Click / Touch Unlock (Mobile Friendly)
+    // Cover Orb Direct Click / Touch Unlock
     function unlockExperience() {
       playOstSafely();
       goScreen(1);
@@ -612,14 +706,12 @@
       const c = document.getElementById('swirl-canvas');
       const ctx = c.getContext('2d');
 
-      // Base cosmic gradient so canvas is never blank
       const bgGrad = ctx.createLinearGradient(0, 0, c.width, c.height);
       bgGrad.addColorStop(0, '#1e1b4b');
       bgGrad.addColorStop(1, '#3b0764');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, c.width, c.height);
 
-      // Pre-painted Calm (Blue) & Chaos (Crimson) glowing spheres
       const blueGlow = ctx.createRadialGradient(110, 140, 8, 110, 140, 85);
       blueGlow.addColorStop(0, 'rgba(96, 165, 250, 0.85)');
       blueGlow.addColorStop(1, 'transparent');
@@ -632,7 +724,6 @@
       ctx.fillStyle = redGlow;
       ctx.beginPath(); ctx.arc(210, 140, 85, 0, Math.PI * 2); ctx.fill();
 
-      // Interactive finger/mouse blending
       c.onpointermove = (e) => {
         const r = c.getBoundingClientRect();
         const x = e.clientX - r.left, y = e.clientY - r.top;
@@ -734,7 +825,7 @@
     }
 
     function claimPass() {
-      const msg = encodeURIComponent('I just unlocked my 1-of-1 Rare & Steady Pass! 💜🌸');
+      const msg = encodeURIComponent('I just unlocked my 1-of-1 Rare & Steady Pass! 💜🐱');
       window.open(`https://wa.me/916281677359?text=${msg}`, '_blank');
     }
 

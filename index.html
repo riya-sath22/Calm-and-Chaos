@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>10 Years of Calm & Chaos | For Sreya</title>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
+  <style id="lock-style">html { display: none; }</style>
+<script>
   const pass = prompt("Enter the passcode to view this page:");
-  if (pass !== "secret123") {
-    document.documentElement.innerHTML = "<body style='margin:0;background:#1b1035;color:#f8fafc;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;'><h2>Access Denied</h2></body>";
-    window.stop();
+  if (pass === "secret123") {
+    document.getElementById("lock-style").remove();
+  } else {
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.innerHTML = "<div style='margin:0;background:#1b1035;color:#f8fafc;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;'><h2>Access Denied</h2></div>";
+      document.getElementById("lock-style").remove();
+    });
   }
-  </script>
+</script>
+  
   
   
   <style>
